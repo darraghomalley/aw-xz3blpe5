@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798317074|8631118';
+const CACHE_VERSION = '1798324668|9957063';
 /** @type {string} */
 const CACHE_PREFIX = 'Auti’s and Winti-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
