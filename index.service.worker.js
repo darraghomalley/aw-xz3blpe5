@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798574233|17004137';
+const CACHE_VERSION = '1798582731|8616888';
 /** @type {string} */
 const CACHE_PREFIX = 'Guinea Pig Wonde-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
