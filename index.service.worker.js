@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798582731|8616888';
+const CACHE_VERSION = '1798596219|33627589';
 /** @type {string} */
 const CACHE_PREFIX = 'Guinea Pig Wonde-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -17,7 +17,7 @@ const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["index.wasm","index.pck"];
+const CACHEABLE_FILES = ["index.wasm","index.pck","index.phone.pck"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
@@ -79,7 +79,7 @@ async function fetchAndCache(event, cache, isCacheable) {
 		response = ensureCrossOriginIsolationHeaders(response);
 	}
 
-	if (isCacheable) {
+	if (isCacheable && response.ok) {
 		// And update the cache
 		cache.put(event.request, response.clone());
 	}
@@ -99,7 +99,7 @@ self.addEventListener(
 		const referrer = event.request.referrer || '';
 		const base = referrer.slice(0, referrer.lastIndexOf('/') + 1);
 		const local = url.startsWith(base) ? url.replace(base, '') : '';
-		const isCacheable = FULL_CACHE.some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
+		const isCacheable = ["part-town-3.0-6805427c.pck", "part-rooms-3.0-1ec65435.pck", "part-garden-3.0-16496292.pck", "part-mice-3.0-7ff54adf.pck", "part-games-3.0-b1a146e8.pck", "part-run-3.0-026ee681.pck", "part-space-3.0-5a4da6bc.pck", "part-music-3.0-dc41e6d4.pck", "part-town-3.0-fa605688.pck", "part-rooms-3.0-b60a4c00.pck", "part-games-3.0-4d1ffcdf.pck", "part-run-3.0-87fbb0a2.pck"].concat(FULL_CACHE).some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
 		if (isNavigate || isCacheable) {
 			event.respondWith((async () => {
 				// Try to use cache first
@@ -107,7 +107,8 @@ self.addEventListener(
 				if (isNavigate) {
 					// Check if we have full cache during HTML page request.
 					/** @type {Response[]} */
-					const fullCache = await Promise.all(FULL_CACHE.map((name) => cache.match(name)));
+					const fullCache = await Promise.all(FULL_CACHE.filter((name) => !['index.pck', 'index.phone.pck'].includes(name)).map((name) => cache.match(name)).concat(
+						Promise.all(['index.pck', 'index.phone.pck'].map((name) => cache.match(name))).then((packs) => packs.find((v) => v !== undefined))));
 					const missing = fullCache.some((v) => v === undefined);
 					if (missing) {
 						try {

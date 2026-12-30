@@ -112,8 +112,23 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":65940972,"index.wasm":38057390},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4252708,"index.phone.pck":4252708,"index.wasm":24422339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
+// Which of the two packs of the game: the pictures as this device's own graphics chip reads them (tools/webkinds.py).
+GODOT_CONFIG['mainPack'] = (function () {
+	try {
+		const gl = document.createElement('canvas').getContext('webgl2');
+		const reads = (name) => gl.getExtension(name) !== null;
+		const phone = !reads('WEBGL_compressed_texture_s3tc') && reads('WEBGL_compressed_texture_etc');
+		const done = gl.getExtension('WEBGL_lose_context');
+		if (done) {
+			done.loseContext();
+		}
+		return phone ? 'index.phone.pck' : 'index.pck';
+	} catch (err) {
+		return 'index.pck';
+	}
+}());
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
