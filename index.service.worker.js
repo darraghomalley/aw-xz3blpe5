@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798672428|16199727';
+const CACHE_VERSION = '1798725407|18350039';
 /** @type {string} */
 const CACHE_PREFIX = 'Guinea Pig Wonde-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -99,7 +99,7 @@ self.addEventListener(
 		const referrer = event.request.referrer || '';
 		const base = referrer.slice(0, referrer.lastIndexOf('/') + 1);
 		const local = url.startsWith(base) ? url.replace(base, '') : '';
-		const isCacheable = ["part-town-3.2-ccb3b8bb.pck", "part-rooms-3.2-a8f028c1.pck", "part-garden-3.2-16496292.pck", "part-mice-3.2-7ff54adf.pck", "part-games-3.2-b1a146e8.pck", "part-run-3.2-29eeb3b6.pck", "part-space-3.2-5a4da6bc.pck", "part-music-3.2-dc41e6d4.pck", "part-town-3.2-7fa3a602.pck", "part-rooms-3.2-aae37c1f.pck", "part-games-3.2-4d1ffcdf.pck", "part-run-3.2-8bd8e39b.pck"].concat(FULL_CACHE).some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
+		const isCacheable = ["part-town-3.3-3f629a53.pck", "part-rooms-3.3-aa0f9aaa.pck", "part-garden-3.3-16496292.pck", "part-mice-3.3-7ff54adf.pck", "part-games-3.3-647266f4.pck", "part-run-3.3-cec6ea89.pck", "part-space-3.3-5a4da6bc.pck", "part-music-3.3-dc41e6d4.pck", "part-town-3.3-5f8e9e50.pck", "part-games-3.3-0d1d261a.pck", "part-run-3.3-a79783c2.pck"].concat(FULL_CACHE).some((v) => v === local) || (base === referrer && base.endsWith(CACHED_FILES[0]));
 		if (isNavigate || isCacheable) {
 			event.respondWith((async () => {
 				// Try to use cache first
